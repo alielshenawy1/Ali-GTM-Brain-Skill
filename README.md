@@ -17,17 +17,33 @@ Two commands, once. It is then available in every project on that machine, and u
 
 ### Anywhere else, one command
 
-Works in Claude Code on the web, a fresh container, a devbox, Cursor's terminal, anything with curl.
+Drops the skill into the current project. Works in locked-down environments, including Claude Code on the web, where `raw.githubusercontent.com` is often blocked by network policy.
 
 ```bash
-# this project only
-curl -fsSL https://raw.githubusercontent.com/alielshenawy1/Ali-GTM-Brain-Skill/main/install.sh | bash
+mkdir -p .claude/skills && curl -fsSL https://codeload.github.com/alielshenawy1/Ali-GTM-Brain-Skill/tar.gz/refs/heads/main | tar -xz -C .claude/skills --strip-components=2 --wildcards '*/skills/go-to-market-brain/*'
+```
 
-# every project for this user
+For `~/.claude/skills` instead, swap both paths:
+
+```bash
+mkdir -p ~/.claude/skills && curl -fsSL https://codeload.github.com/alielshenawy1/Ali-GTM-Brain-Skill/tar.gz/refs/heads/main | tar -xz -C ~/.claude/skills --strip-components=2 --wildcards '*/skills/go-to-market-brain/*'
+```
+
+### The installer, where raw.githubusercontent.com is reachable
+
+Same result, plus `--user` and `--cursor` handling. Use it on a normal machine or a Cursor terminal.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/alielshenawy1/Ali-GTM-Brain-Skill/main/install.sh | bash            # this project
 curl -fsSL https://raw.githubusercontent.com/alielshenawy1/Ali-GTM-Brain-Skill/main/install.sh | bash -s -- --user
-
-# also generate a Cursor rule
 curl -fsSL https://raw.githubusercontent.com/alielshenawy1/Ali-GTM-Brain-Skill/main/install.sh | bash -s -- --cursor
+```
+
+Or with git, which works anywhere GitHub itself is reachable:
+
+```bash
+git clone --depth 1 https://github.com/alielshenawy1/Ali-GTM-Brain-Skill /tmp/gtmb \
+  && mkdir -p .claude/skills && cp -R /tmp/gtmb/skills/go-to-market-brain .claude/skills/ && rm -rf /tmp/gtmb
 ```
 
 Start a new session afterwards. Skills are discovered at startup.
