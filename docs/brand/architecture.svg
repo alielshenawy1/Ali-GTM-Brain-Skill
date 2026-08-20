@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 660" width="1280" height="660" role="img"
+     aria-label="How a GTM Brain works: sources are distilled into a control, reference and execution layer over a state layer, which produces on-brand assets and compounds from market signals.">
+  <defs>
+    <linearGradient id="acc2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FF7A4D"/><stop offset="1" stop-color="#FF3D68"/>
+    </linearGradient>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#7C8AA0"/>
+    </marker>
+    <marker id="arA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#FF5C38"/>
+    </marker>
+  </defs>
+  <style>
+    .t{font-family:ui-sans-serif,-apple-system,'Segoe UI',Inter,Helvetica,Arial,sans-serif}
+    .h{fill:#F4F7FB;font-size:19px;font-weight:700}
+    .s{fill:#93A4BC;font-size:15px}
+    .k{fill:#6D7E96;font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+    .lbl{fill:#FF8A63;font-size:14px;font-weight:700;letter-spacing:1.2px}
+    .cap{fill:#7C8AA0;font-size:14px;font-style:italic}
+  </style>
+
+  <rect width="1280" height="660" rx="18" fill="#0B0F17"/>
+
+  <!-- SOURCES -->
+  <g transform="translate(48 96)">
+    <rect width="248" height="300" rx="14" fill="#111827" stroke="#28324a" stroke-width="1.5"/>
+    <text class="t lbl" x="20" y="34">SOURCES</text>
+    <text class="t s" x="20" y="72">Strategy dashboards</text>
+    <text class="t s" x="20" y="100">Positioning docs</text>
+    <text class="t s" x="20" y="128">ICP &amp; competitive research</text>
+    <text class="t s" x="20" y="156">Value prop frameworks</text>
+    <text class="t s" x="20" y="184">Journey maps, decks</text>
+    <text class="t s" x="20" y="212">Whatever you actually have</text>
+    <text class="t k" x="20" y="258">xlsx · docx · pptx</text>
+    <text class="t k" x="20" y="278">pdf · csv · md</text>
+  </g>
+  <path d="M300 246H360" stroke="#7C8AA0" stroke-width="2" marker-end="url(#ar)"/>
+  <text class="t cap" x="304" y="232">extract</text>
+
+  <!-- THE BRAIN -->
+  <g transform="translate(372 56)">
+    <rect width="536" height="452" rx="16" fill="#0E1420" stroke="#FF5C38" stroke-width="2" opacity="0.98"/>
+    <text class="t lbl" x="24" y="38">THE BRAIN</text>
+    <text class="t k" x="24" y="60">acme-gtm/</text>
+
+    <g transform="translate(24 82)">
+      <rect width="488" height="88" rx="11" fill="#1A1230" stroke="#4A3A6B" stroke-width="1.5"/>
+      <text class="t h" x="18" y="30">1 · Control layer</text>
+      <text class="t s" x="18" y="54">Small, authoritative, loaded on every task.</text>
+      <text class="t k" x="18" y="76">CLAUDE.md  AGENTS.md  rules/  QA-checklist.md</text>
+    </g>
+
+    <g transform="translate(24 184)">
+      <rect width="488" height="88" rx="11" fill="#0F1D2B" stroke="#2E5372" stroke-width="1.5"/>
+      <text class="t h" x="18" y="30">2 · Reference layer</text>
+      <text class="t s" x="18" y="54">Large, authoritative, pulled in on demand.</text>
+      <text class="t k" x="18" y="76">context/master-context.md  reference/*.md</text>
+    </g>
+
+    <g transform="translate(24 286)">
+      <rect width="488" height="88" rx="11" fill="#0F2320" stroke="#2C5D50" stroke-width="1.5"/>
+      <text class="t h" x="18" y="30">3 · Execution layer</text>
+      <text class="t s" x="18" y="54">How work gets produced fast and on-voice.</text>
+      <text class="t k" x="18" y="76">templates/  examples/  prompts/  pages/</text>
+    </g>
+
+    <g transform="translate(24 388)">
+      <rect width="488" height="48" rx="11" fill="#161C28" stroke="#FF5C38" stroke-width="1.5" stroke-dasharray="5 5"/>
+      <text class="t h" x="18" y="30">State layer <tspan class="t k">ops/  snapshots/</tspan></text>
+    </g>
+  </g>
+
+  <path d="M912 246H972" stroke="#7C8AA0" stroke-width="2" marker-end="url(#ar)"/>
+  <text class="t cap" x="912" y="232">operate</text>
+
+  <!-- OUTPUT -->
+  <g transform="translate(984 96)">
+    <rect width="248" height="300" rx="14" fill="#111827" stroke="#28324a" stroke-width="1.5"/>
+    <text class="t lbl" x="20" y="34">OUTPUT</text>
+    <text class="t s" x="20" y="72">Landing pages</text>
+    <text class="t s" x="20" y="100">Cold email &amp; sequences</text>
+    <text class="t s" x="20" y="128">Ad copy, social, newsletter</text>
+    <text class="t s" x="20" y="156">Battlecards, one-pagers</text>
+    <text class="t s" x="20" y="184">Scripts, SEO articles</text>
+    <text class="t s" x="20" y="212">Every one QA-gated.</text>
+    <text class="t k" x="20" y="258">same positioning</text>
+    <text class="t k" x="20" y="278">every time, every agent</text>
+  </g>
+
+  <!-- THE LOOP -->
+  <path d="M1108 404 V576 H900" stroke="#FF5C38" stroke-width="2.5" fill="none" stroke-dasharray="6 7" marker-end="url(#arA)"/>
+  <path d="M640 546 V518" stroke="#FF5C38" stroke-width="2.5" fill="none" stroke-dasharray="6 7" marker-end="url(#arA)"/>
+
+  <g transform="translate(392 546)">
+    <rect width="500" height="62" rx="12" fill="#160E12" stroke="#FF5C38" stroke-width="1.5"/>
+    <text class="t h" x="20" y="27">The compounding loop</text>
+    <text class="t s" x="20" y="49">Calls, objections, churn reasons, competitor moves, snapshots.</text>
+  </g>
+  <text class="t cap" x="1122" y="470">market talks back</text>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-label="GTM Brain — the context layer for your go-to-market">
+  <defs>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF7A4D"/>
+      <stop offset="1" stop-color="#FF3D68"/>
+    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B0F17"/>
+      <stop offset="0.55" stop-color="#0E1420"/>
+      <stop offset="1" stop-color="#131A29"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FF5C38" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#FF5C38" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1280" height="400" rx="20" fill="url(#bg)"/>
+  <circle cx="200" cy="200" r="240" fill="url(#glow)"/>
+
+  <!-- faint grid -->
+  <g stroke="#1B2333" stroke-width="1" opacity="0.65">
+    <path d="M0 100h1280M0 200h1280M0 300h1280"/>
+    <path d="M420 0v400M760 0v400M1060 0v400"/>
+  </g>
+
+  <!-- mark -->
+  <g transform="translate(100 116)">
+    <rect width="168" height="168" rx="40" fill="#0B0F17" stroke="#2A3448" stroke-width="2"/>
+    <circle cx="84" cy="84" r="58" fill="none" stroke="url(#acc)" stroke-width="4.5"
+            stroke-dasharray="4 13" stroke-linecap="round" opacity="0.9"/>
+    <polygon points="0,-7 13,0 0,7" fill="#FF6B52" transform="translate(125,43) rotate(45)"/>
+    <rect x="47" y="64" width="74" height="14" rx="7" fill="url(#acc)"/>
+    <rect x="39" y="87" width="90" height="14" rx="7" fill="#7C8AA0"/>
+    <rect x="53" y="110" width="62" height="14" rx="7" fill="#48566B"/>
+  </g>
+
+  <!-- wordmark -->
+  <g font-family="ui-sans-serif,-apple-system,'Segoe UI',Inter,Helvetica,Arial,sans-serif">
+    <text x="324" y="172" fill="#F4F7FB" font-size="80" font-weight="800" letter-spacing="-2.5">GTM Brain</text>
+    <text x="328" y="222" fill="#9FB0C6" font-size="26" font-weight="500">The context layer for your go-to-market.</text>
+    <text x="328" y="259" fill="#6D7E96" font-size="20">Strategy, claim guardrails, and per-channel templates your AI actually obeys.</text>
+
+    <g transform="translate(326 290)" font-size="17" font-weight="600">
+      <rect width="182" height="40" rx="20" fill="#141C2A" stroke="#2A3448"/>
+      <text x="91" y="26" fill="#8FA0B8" text-anchor="middle">Claude Code</text>
+      <rect x="196" width="140" height="40" rx="20" fill="#141C2A" stroke="#2A3448"/>
+      <text x="266" y="26" fill="#8FA0B8" text-anchor="middle">Cursor</text>
+      <rect x="348" width="196" height="40" rx="20" fill="#141C2A" stroke="#2A3448"/>
+      <text x="446" y="26" fill="#8FA0B8" text-anchor="middle">Any AI agent</text>
+    </g>
+  </g>
+
+  <!-- corner badge -->
+  <g transform="translate(1076 44)">
+    <rect width="160" height="34" rx="17" fill="#141C2A" stroke="#2A3448"/>
+    <text x="80" y="23" fill="#8FA0B8" font-size="15" text-anchor="middle"
+          font-family="ui-sans-serif,-apple-system,'Segoe UI',Inter,Helvetica,Arial,sans-serif">MIT · Free forever</text>
+  </g>
+</svg>

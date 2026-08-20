@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="GTM Brain">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF7A4D"/>
+      <stop offset="1" stop-color="#FF3D68"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="#0B0F17"/>
+  <rect x="0.75" y="0.75" width="126.5" height="126.5" rx="29.25" fill="none" stroke="#232C3B" stroke-width="1.5"/>
+
+  <!-- the compounding loop -->
+  <circle cx="64" cy="64" r="44" fill="none" stroke="url(#g)" stroke-width="3.5"
+          stroke-dasharray="3 10" stroke-linecap="round" opacity="0.9"/>
+  <polygon points="0,-5.5 10,0 0,5.5" fill="#FF6B52" transform="translate(95.1,32.9) rotate(45)"/>
+
+  <!-- three stacked layers: control, reference, execution -->
+  <rect x="36" y="49" width="56" height="11" rx="5.5" fill="url(#g)"/>
+  <rect x="30" y="66" width="68" height="11" rx="5.5" fill="#7C8AA0"/>
+  <rect x="41" y="83" width="46" height="11" rx="5.5" fill="#48566B"/>
+</svg>
