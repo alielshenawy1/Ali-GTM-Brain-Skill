@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GTM Brain, the context layer for your go-to-market</title>
+<meta name="description" content="Turn your go-to-market into a governed context repository. Strategy, claim guardrails your AI cannot talk past, per-channel templates, and a compounding signal loop. Free and MIT.">
+<meta property="og:title" content="GTM Brain">
+<meta property="og:description" content="Stop re-explaining your company to your AI. Free, MIT, works in Claude Code, Cursor, and any agent.">
+<meta property="og:image" content="brand/card-share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="brand/logo.svg">
+<style>
+:root{
+  --ink:#0B0F17; --ink2:#0E1420; --panel:#111827; --line:#232C3B;
+  --fg:#F4F7FB; --mut:#9FB0C6; --dim:#6D7E96; --acc:#FF5C38; --acc2:#FF8A63;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:hidden}
+body{background:var(--ink);color:var(--fg);max-width:100%;overflow-x:hidden;
+  font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+a{color:var(--acc2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+@media(max-width:520px){.wrap{padding:0 18px}section{padding:52px 0}}
+section{padding:72px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(26px,4vw,34px);letter-spacing:-1px;margin-bottom:10px}
+.lede{color:var(--mut);margin-bottom:32px;max-width:70ch}
+
+/* hero */
+.hero{padding:88px 0 76px;text-align:center;position:relative;overflow:hidden;border:0}
+.hero::before{content:"";position:absolute;left:50%;top:-180px;transform:translateX(-50%);
+  width:900px;height:600px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,92,56,.20),transparent 68%)}
+.hero>*{position:relative}
+.logo{width:92px;height:92px}
+h1{font-size:clamp(48px,9vw,86px);font-weight:800;letter-spacing:-3px;line-height:1;margin:26px 0 0}
+.tag{font-size:clamp(19px,3vw,26px);color:var(--mut);margin-top:18px}
+.sub{color:var(--dim);margin:14px auto 0;max-width:60ch}
+.pills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.pill{border:1px solid var(--line);background:#141C2A;color:#8FA0B8;
+  border-radius:999px;padding:7px 16px;font-size:14px;font-weight:600}
+
+/* copy box */
+.copy{display:flex;align-items:center;gap:12px;margin:32px auto 0;max-width:660px;
+  background:#080C13;border:1px solid var(--line);border-radius:12px;padding:14px 14px 14px 18px}
+.copy code{font-family:var(--mono);font-size:14px;color:var(--acc2);
+  overflow-x:auto;white-space:nowrap;flex:1;min-width:0;text-align:left}
+.copy button{flex:none;background:var(--acc);color:#0B0F17;border:0;border-radius:8px;
+  padding:9px 16px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit}
+.copy button:hover{background:var(--acc2)}
+.cta{display:inline-block;margin-top:22px;background:var(--acc);color:#0B0F17;
+  border-radius:10px;padding:14px 30px;font-weight:800;font-size:16px}
+.cta:hover{background:var(--acc2);text-decoration:none}
+.note{color:var(--dim);font-size:14px;margin-top:14px;overflow-wrap:anywhere}
+
+/* grids */
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr))}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+.card h3{font-size:17px;margin-bottom:8px}
+.card p{color:var(--mut);font-size:15px}
+.card .ic{font-size:24px;display:block;margin-bottom:10px}
+a.card{color:inherit;display:block;transition:border-color .15s,transform .15s}
+a.card:hover{border-color:var(--acc);transform:translateY(-2px);text-decoration:none}
+a.card h3{color:var(--acc2)}
+
+figure img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}
+.scroll{overflow-x:auto}
+pre{background:#080C13;border:1px solid var(--line);border-radius:12px;padding:18px;
+  overflow-x:auto;font-family:var(--mono);font-size:13.5px;color:#B9C6D8;line-height:1.65}
+footer{border-top:1px solid var(--line);padding:44px 0 64px;color:var(--dim);font-size:14px;text-align:center}
+.qr{width:150px;height:150px;background:#fff;border-radius:14px;padding:10px;margin:0 auto 16px}
+.qr img{width:100%;height:100%;display:block}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="logo" src="brand/logo.svg" alt="">
+    <h1>GTM Brain</h1>
+    <p class="tag">The context layer for your go-to-market.</p>
+    <p class="sub">Stop re-explaining your company to your AI. One repository holds the strategy,
+      the rules about what may be said, the templates that produce the work, and a loop that keeps
+      all of it current as the market talks back.</p>
+
+    <div class="pills">
+      <span class="pill">Claude Code</span>
+      <span class="pill">Cursor</span>
+      <span class="pill">Any AI agent</span>
+      <span class="pill">MIT · free forever</span>
+    </div>
+
+    <div class="copy">
+      <code id="cmd">/plugin marketplace add alielshenawy1/Ali-GTM-Brain-Skill</code>
+      <button onclick="cp(this)">Copy</button>
+    </div>
+    <p class="note">Then <code style="font-family:var(--mono);color:var(--acc2)">/plugin install go-to-market-brain@gtm-brain</code>. Two commands, once.</p>
+
+    <a class="cta" href="https://github.com/alielshenawy1/Ali-GTM-Brain-Skill">View on GitHub</a>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>The problem</h2>
+    <p class="lede">Every AI tool you use starts from zero. You paste the same positioning into every chat,
+      re-explain the ICP, re-describe what shipped and what did not, then spend your afternoon deleting
+      "seamless" and "unlock" out of the output. Worse, the AI confidently describes a feature you have not
+      built yet, and that copy goes out. A folder of Google Docs does not fix this, because nothing in a
+      folder is enforced.</p>
+
+    <div class="grid two">
+      <div class="card"><span class="ic">🛑</span><h3>It refuses</h3>
+        <p>The claim ledger and status ledger load on every task. No unshipped capability described as live,
+           no invented metric, no copy for a channel your strategy excludes.</p></div>
+      <div class="card"><span class="ic">🧭</span><h3>It stays consistent</h3>
+        <p>Every asset inherits the same positioning, vocabulary, and voice, whoever or whatever produced it.</p></div>
+      <div class="card"><span class="ic">📌</span><h3>It remembers</h3>
+        <p>Decisions carry their date and their reasoning, so settled strategy stops getting reopened every quarter.</p></div>
+      <div class="card"><span class="ic">📈</span><h3>It compounds</h3>
+        <p>Every call, objection, and competitor move either sharpens a ledger or is recorded as changing nothing.
+           One amendment improves every asset produced from that point on.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="lede">Sources are distilled into a control layer, a reference layer, and an execution layer,
+      over a state layer that records what was decided and what the market said.</p>
+    <figure class="scroll"><img src="brand/architecture.svg" alt="Sources are distilled into a control, reference and execution layer over a state layer. The brain produces on-brand assets, and market signals feed back into the ledgers."></figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Free pack</h2>
+    <p class="lede">Six standalone tools. No install, no repo, no commitment. Open one, copy it,
+      use it in the next ten minutes.</p>
+    <div class="grid">
+      <a class="card" href="https://github.com/alielshenawy1/Ali-GTM-Brain-Skill/blob/main/free/01-ai-slop-filter.md"><span class="ic">🧹</span><h3>AI Slop Filter</h3><p>Paste it above any prompt. Kills the tells that make AI copy read like AI copy.</p></a>
+      <a class="card" href="https://github.com/alielshenawy1/Ali-GTM-Brain-Skill/blob/main/free/02-gtm-prompt-pack.md"><span class="ic">⚡</span><h3>GTM Prompt Pack</h3><p>Twelve prompts that do real GTM work, not "write me a blog post."</p></a>
+      <a class="card" href="https://github.com/alielshenawy1/Ali-GTM-Brain-Skill/blob/main/free/03-claim-hygiene-card.md"><span class="ic">🚧</span><h3>Claim Hygiene Card</h3><p>The do-not-say table. Every ban carries its replacement.</p></a>
+      <a class="card" href="https://github.com/alielshenawy1/Ali-GTM-Brain-Skill/blob/main/free/04-positioning-test.md"><span class="ic">🎯</span><h3>60-Second Positioning Test</h3><p>Eight questions. If you fail three, your positioning is the bottleneck.</p></a>
+      <a class="card" href="https://github.com/alielshenawy1/Ali-GTM-Brain-Skill/blob/main/free/05-signal-log-lite.md"><span class="ic">📡</span><h3>Signal Log Lite</h3><p>One file. Start compounding customer signal today without building anything.</p></a>
+      <a class="card" href="https://github.com/alielshenawy1/Ali-GTM-Brain-Skill/blob/main/free/06-battlecard.md"><span class="ic">⚔️</span><h3>Battlecard, one page</h3><p>The competitor page a rep can actually read mid-call.</p></a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Install</h2>
+    <p class="lede">Two commands in Claude Code, or one line anywhere else.</p>
+<pre># Claude Code
+/plugin marketplace add alielshenawy1/Ali-GTM-Brain-Skill
+/plugin install go-to-market-brain@gtm-brain
+
+# anywhere else, into the current project
+mkdir -p .claude/skills &amp;&amp; curl -fsSL \
+  https://codeload.github.com/alielshenawy1/Ali-GTM-Brain-Skill/tar.gz/refs/heads/main \
+  | tar -xz -C .claude/skills --strip-components=2 --wildcards '*/skills/*'</pre>
+    <p class="note">Start a new session afterwards. Skills are discovered at startup.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="qr"><img src="brand/qr.png" alt="QR code to this project"></div>
+    <p>MIT licensed. Built by <a href="https://github.com/alielshenawy1">@alielshenawy1</a>.</p>
+    <p style="margin-top:8px"><a href="https://github.com/alielshenawy1/Ali-GTM-Brain-Skill">GitHub</a> · <a href="https://github.com/alielshenawy1/Ali-GTM-Brain-Skill/blob/main/free/">Free pack</a></p>
+  </div>
+</footer>
+
+<script>
+function cp(btn){
+  navigator.clipboard.writeText(document.getElementById('cmd').textContent).then(function(){
+    var t = btn.textContent; btn.textContent = 'Copied';
+    setTimeout(function(){ btn.textContent = t; }, 1400);
+  });
+}
+</script>
+</body>
+</html>
