@@ -6,7 +6,7 @@
 <title>GTM Brain, the context layer for your go-to-market</title>
 <meta name="description" content="Turn your go-to-market into a governed context repository. Strategy, claim guardrails your AI cannot talk past, per-channel templates, and a compounding signal loop. Free and MIT.">
 <meta property="og:title" content="GTM Brain">
-<meta property="og:description" content="Stop re-explaining your company to your AI. Free, MIT, works in Claude Code, Cursor, and any agent.">
+<meta property="og:description" content="Stop re-explaining your company to your AI. Free, MIT, and it runs in Claude Code, Codex, Cursor, Copilot, Grok, or any agent that reads Markdown.">
 <meta property="og:image" content="brand/card-share.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="brand/logo.svg">
@@ -89,7 +89,10 @@ footer{border-top:1px solid var(--line);padding:44px 0 64px;color:var(--dim);fon
 
     <div class="pills">
       <span class="pill">Claude Code</span>
+      <span class="pill">Codex</span>
       <span class="pill">Cursor</span>
+      <span class="pill">Copilot</span>
+      <span class="pill">Grok</span>
       <span class="pill">Any AI agent</span>
       <span class="pill">MIT · free forever</span>
     </div>
@@ -139,6 +142,32 @@ footer{border-top:1px solid var(--line);padding:44px 0 64px;color:var(--dim);fon
 
 <section>
   <div class="wrap">
+    <h2>It runs wherever you do</h2>
+    <p class="lede">Your designer is in Cursor, your engineer is in Codex, your founder is in a Grok tab.
+      A guardrail that loads in one of those is not a guardrail, because the other two keep shipping
+      copy that nothing checked. None of this is Claude-specific: it is Markdown files and two Python
+      scripts, and what changes between tools is only where the file goes.</p>
+    <div class="grid">
+      <div class="card"><span class="ic">🧩</span><h3>Plugin or skill</h3>
+        <p>Claude Code installs it as a plugin. Near zero cost until a GTM task triggers it.</p></div>
+      <div class="card"><span class="ic">📄</span><h3>One pointer file</h3>
+        <p>Codex, Cursor, Windsurf, Copilot, Gemini, Cline, Continue, Zed, and Aider each read an
+           instruction file already. One command writes it, 300 tokens a session.</p></div>
+      <div class="card"><span class="ic">📋</span><h3>One paste</h3>
+        <p>Grok, ChatGPT, a custom GPT, any chat window. Generate the bundle and paste it into
+           custom instructions. No files needed.</p></div>
+      <div class="card"><span class="ic">🔌</span><h3>Your own agent</h3>
+        <p>LangGraph, CrewAI, the Agents SDK, n8n. Put the router in the system prompt and expose
+           one file-read tool over the brain.</p></div>
+    </div>
+    <p class="note">Per-tool recipes, a paste block that gets your agent to do the install itself, and a
+      five-prompt check that proves the guardrails loaded:
+      <a href="https://github.com/alielshenawy1/Ali-GTM-Brain-Skill/blob/main/PORTING.md">PORTING.md</a>.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
     <h2>Free pack</h2>
     <p class="lede">Six standalone tools. No install, no repo, no commitment. Open one, copy it,
       use it in the next ten minutes.</p>
@@ -161,11 +190,20 @@ footer{border-top:1px solid var(--line);padding:44px 0 64px;color:var(--dim);fon
 /plugin marketplace add alielshenawy1/Ali-GTM-Brain-Skill
 /plugin install go-to-market-brain@gtm-brain
 
+# Codex, Cursor, Windsurf, Copilot, Gemini
+# swap the flag for your tool, or pass --all
+curl -fsSL \
+  https://raw.githubusercontent.com/alielshenawy1/Ali-GTM-Brain-Skill/main/install.sh \
+  | bash -s -- --codex
+
+# a chat model with no file access: generate one file and paste it
+python3 skills/go-to-market-brain/scripts/bundle_skill.py --mode system-prompt
+
 # anywhere else, into the current project
 mkdir -p .claude/skills &amp;&amp; curl -fsSL \
   https://codeload.github.com/alielshenawy1/Ali-GTM-Brain-Skill/tar.gz/refs/heads/main \
   | tar -xz -C .claude/skills --strip-components=2 --wildcards '*/skills/*'</pre>
-    <p class="note">Start a new session afterwards. Skills are discovered at startup.</p>
+    <p class="note">Start a new session afterwards. Every tool reads its skill and instruction files at startup.</p>
   </div>
 </section>
 

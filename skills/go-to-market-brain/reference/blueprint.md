@@ -35,6 +35,9 @@ The full structure, what each file holds, when it loads, and how big it is allow
     review-cadence.md                        who reviews what, how often
   snapshots/
     YYYY-MM-DD-<label>.md                    dated state captures and what they changed
+  adapters/
+    <one pointer file per tool in use>       Codex, Cursor, Windsurf, Copilot, Gemini
+    portable-control-layer.md                dated, for chat models with no file access
   sources/
     raw/                                     original dashboards and decks
     extracted/                               machine-readable text dumps
@@ -51,6 +54,12 @@ Each router carries five things and nothing else: what this repo is, the numbere
 `llms.txt` is different in kind: a linked index of every file with a one-line purpose each, grouped by layer. It exists so an agent can decide what to open without opening anything. Every new file gets a line here or it is effectively invisible.
 
 `README.md` is for people. What the company is, why the GTM is shaped this way, the folder table, the use cases, where the return comes from, and the maintenance rule.
+
+### adapters/, one door per tool
+
+Pointer files, about twenty lines each, that make a tool other than Claude Code load the control layer before it writes. One per tool someone on the team actually runs, and no more, since an adapter for a tool nobody uses goes stale unnoticed. An adapter never carries strategy, a claim, or a status: it names the load order and stops. The single exception is `portable-control-layer.md`, which carries content because a chat model cannot follow a pointer, and is therefore dated and regenerated whenever a ledger changes.
+
+Templates and the tool table: `portability.md`.
 
 ### context/, the source of truth
 

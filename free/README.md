@@ -43,9 +43,17 @@ They work individually. They work considerably better wired together, because th
 That is the whole product, and it is also free and MIT.
 
 ```
+# Claude Code
 /plugin marketplace add alielshenawy1/Ali-GTM-Brain-Skill
 /plugin install go-to-market-brain@gtm-brain
+
+# Codex, Cursor, Windsurf, Copilot, Gemini
+curl -fsSL https://raw.githubusercontent.com/alielshenawy1/Ali-GTM-Brain-Skill/main/install.sh | bash -s -- --codex
 ```
+
+Everything in this pack is plain Markdown, so it works in any model or tool you already use. The
+same is true of the full thing: [PORTING.md](../PORTING.md) has the recipe for Codex, Cursor,
+Windsurf, Copilot, Gemini, Grok, custom GPTs, and chat windows with no file access at all.
 
 <div align="center">
 <br>

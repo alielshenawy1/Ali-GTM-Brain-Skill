@@ -42,5 +42,9 @@
 - [QA checklist](ops/QA-checklist.md): the pre-ship gate.
 - [Review cadence](ops/review-cadence.md): who reviews what, how often.
 
+## Portability (doors for other tools)
+- [Adapters](adapters/): one pointer file per tool in use, each naming the same load order.
+- [Portable control layer](adapters/portable-control-layer.md): dated paste-in version for chat models with no file access. Regenerate whenever a ledger changes.
+
 ## Snapshots
 - `snapshots/`: dated captures of funnel, channel, segment, and competitive state, each ending in what it changed.

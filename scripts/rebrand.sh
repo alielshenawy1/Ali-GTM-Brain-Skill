@@ -34,7 +34,7 @@ fi
 echo "slug:   $OLD_SLUG  ->  $NEW_SLUG"
 [ -n "$DOMAIN" ] && echo "domain: $DOMAIN"
 
-FILES=$(git ls-files -- '*.md' '*.html' '*.json' '*.sh' '*.py' | grep -v '^scripts/rebrand.sh$' || true)
+FILES=$(git ls-files -- '*.md' '*.mdc' '*.txt' '*.html' '*.json' '*.sh' '*.py' | grep -v '^scripts/rebrand.sh$' || true)
 
 for f in $FILES; do
   # BSD and GNU sed disagree about -i, so write through a temp file
