@@ -1,6 +1,6 @@
 ---
 name: go-to-market-brain
-description: Turn a go-to-market into a Go-to-Market Brain, a governed context repository that any AI agent or human operator loads as the single source of truth for strategy, messaging, claims, and voice. Use this skill when the user has GTM dashboards, strategy decks, positioning docs, ICP research, competitive analysis, value proposition frameworks, customer journey maps, or a campaign plan and wants them turned into a repo, a context repo, a GTM brain, a command center, a brand or messaging source of truth, or agent guardrails. Also use it to operate an existing brain: logging a signal from a lead, prospect, customer call, churn reason, review, or competitor move and deciding whether it changes positioning, ICP, messaging, or the claim ledger; capturing a periodic snapshot; updating a feature or claim status; or auditing a brain for staleness and broken guardrails. Triggers include "GTM brain", "go-to-market repo", "context repo", "single source of truth for our messaging", "turn these dashboards into a repo", "rules so the AI stops overclaiming", "did this change our positioning", "log this customer signal".
+description: Turn a go-to-market into a Go-to-Market Brain, a governed context repository that any AI agent or human operator loads as the single source of truth for strategy, messaging, claims, and voice. Use this skill when the user has GTM dashboards, strategy decks, positioning docs, ICP research, competitive analysis, value proposition frameworks, customer journey maps, or a campaign plan and wants them turned into a repo, a context repo, a GTM brain, a command center, a brand or messaging source of truth, or agent guardrails. Also use it to operate an existing brain: logging a signal from a lead, prospect, customer call, churn reason, review, or competitor move and deciding whether it changes positioning, ICP, messaging, or the claim ledger; capturing a periodic snapshot; updating a feature or claim status; or auditing a brain for staleness and broken guardrails. Also use it to wire a brain, or this procedure, into another agent tool: Codex, Cursor, Windsurf, Copilot, Gemini, Grok, a custom GPT, or a chat window with no file access. Triggers include "GTM brain", "go-to-market repo", "context repo", "single source of truth for our messaging", "turn these dashboards into a repo", "rules so the AI stops overclaiming", "did this change our positioning", "log this customer signal", "make this work in Codex", "port the brain to another agent".
 ---
 
 # Go-to-Market Brain
@@ -76,10 +76,12 @@ Write at least one gold-standard example per major asset type into `examples/`. 
 
 Fill `prompts/common-tasks.md` with a filled, ready-to-run prompt per recurring job.
 
-### Phase 7. Build the routers
-Three entry files, all small, all pointing at the same load order, all restating the non-negotiables in short form: `CLAUDE.md`, `AGENTS.md` (for tools that read AGENTS.md), and `llms.txt` (a linked index of every file). Add `README.md` for humans: what this is, how it is organized, what it is for, and the maintenance rule.
+### Phase 7. Build the routers, and the doors for other tools
+Three entry files, all small, all pointing at the same load order, all restating the non-negotiables in short form: `CLAUDE.md`, `AGENTS.md` (for Codex, Cursor, Zed, opencode, and the rest of the tools that read AGENTS.md), and `llms.txt` (a linked index of every file). Add `README.md` for humans: what this is, how it is organized, what it is for, and the maintenance rule.
 
 Keep each router under about sixty lines. The always-loaded layer must stay small and authoritative. Everything else is pulled in on demand.
+
+Then ask which tools the team actually runs, and write one pointer file per tool into `adapters/`, from the templates in `adapters/brain/`. A guardrail that loads in one tool and not the others is not a guardrail: the person on the tool you skipped ships copy nothing checked. For anyone working in a chat window with no file access, render the dated portable control layer. Method, the tool table, and how to keep adapters from drifting: `reference/portability.md`.
 
 ### Phase 8. Install the compounding loop
 This is what separates a brain from a folder of documents. Create `ops/signal-log.md`, `ops/decisions.md`, `ops/copy-bank.md`, `ops/asset-index.md`, `ops/review-cadence.md`, and the `snapshots/` directory. Seed the decision log with every strategic call the sources already settled, each with its date, verdict, and rationale, so settled strategy is never relitigated.
@@ -104,6 +106,7 @@ These hold for every brain, regardless of company, category, or channel mix.
 - **Name the mode when a claim is conditional.** If a claim is true in one configuration and false in another, the mode is part of the claim.
 - **Channel discipline is a rule, not a preference.** If the GTM excludes a channel, the brain refuses to produce for it and says so.
 - **The always-loaded layer stays small.** Routers and rules are short. Depth lives in files loaded on demand.
+- **The brain is tool-neutral.** It is Markdown. Any agent that can read a file can be pointed at it, and the guardrails reach every tool the team runs, not just the one that built the brain.
 - **Decisions are dated and never relitigated.** Including an explicit note of what the decision did not change.
 
 ## Files in this skill
@@ -115,9 +118,19 @@ These hold for every brain, regardless of company, category, or channel mix.
 | `reference/ledgers.md` | Phase 4. Deriving glossary, status ledger, claim ledger, writing rules, QA checklist. |
 | `reference/compounding.md` | UPDATE mode. Signal intake, triage, routing, snapshots, review cadence. |
 | `reference/operating.md` | OPERATE mode. Producing, checking, and shipping an asset against a built brain. |
+| `reference/portability.md` | Phase 7. Making the brain load in every tool the team runs, not only this one. |
 | `reference/worked-example.md` | Any phase, for a real instance of the blueprint end to end. |
 | `assets/` | Phase 3 to 8. Skeletons to copy and rewrite in the project's own terms. |
+| `adapters/` | Phase 7. Pointer templates per tool, for the brain and for this skill. |
 | `scripts/extract_sources.py` | Phase 1. Converts XLSX, DOCX, PPTX, PDF, CSV to Markdown. |
 | `scripts/audit_brain.py` | Phase 9 and every review cycle. Lints a built brain. |
+| `scripts/bundle_skill.py` | When a tool cannot read files. Flattens this skill into one pasteable document. |
+
+## If you are not running in Claude Code
+
+Nothing here is Claude-specific. You are reading Markdown, and every path above is relative to this skill's own directory, so the procedure works wherever these files landed. Two adjustments:
+
+- **You cannot open a file.** Everything you need is in the bundle you were given. Where the text says to open `reference/x.md`, look for that path as a section heading in the same document. Where it names a script, do the work the script describes by hand and say that you did.
+- **Someone wants this wired into their tool.** Use the pointer templates in `adapters/skill/`, substituting the real install path for `{{SKILL_PATH}}` and `{{SKILLS_DIR}}`. The per-tool recipes, and the five-prompt check that proves the wiring works, are in `PORTING.md` at the root of the GTM Brain repository.
 
 Templates are starting points, never final output. A brain that reads like a filled-in template is a brain nobody trusts. Rewrite every line in the project's own vocabulary, and delete every section the project does not need.

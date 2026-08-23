@@ -18,7 +18,10 @@ and a loop that keeps all of it current as the market talks back.
 
 <p>
 <img alt="Claude Code" src="https://img.shields.io/badge/Claude%20Code-plugin-0B0F17?style=flat-square&labelColor=0B0F17&color=1F2937">
-<img alt="Cursor" src="https://img.shields.io/badge/Cursor-supported-0B0F17?style=flat-square&labelColor=0B0F17&color=1F2937">
+<img alt="Codex" src="https://img.shields.io/badge/Codex-AGENTS.md-0B0F17?style=flat-square&labelColor=0B0F17&color=1F2937">
+<img alt="Cursor" src="https://img.shields.io/badge/Cursor-rules-0B0F17?style=flat-square&labelColor=0B0F17&color=1F2937">
+<img alt="Copilot" src="https://img.shields.io/badge/Copilot-instructions-0B0F17?style=flat-square&labelColor=0B0F17&color=1F2937">
+<img alt="Grok" src="https://img.shields.io/badge/Grok-bundle-0B0F17?style=flat-square&labelColor=0B0F17&color=1F2937">
 <img alt="Any agent" src="https://img.shields.io/badge/any%20agent-plain%20markdown-0B0F17?style=flat-square&labelColor=0B0F17&color=1F2937">
 <img alt="No dependencies" src="https://img.shields.io/badge/runtime%20deps-none-0B0F17?style=flat-square&labelColor=0B0F17&color=1F2937">
 </p>
@@ -27,6 +30,7 @@ and a loop that keeps all of it current as the market talks back.
 <b><a href="#install">Install</a></b> &nbsp;·&nbsp;
 <b><a href="#what-it-does">What it does</a></b> &nbsp;·&nbsp;
 <b><a href="#how-it-works">How it works</a></b> &nbsp;·&nbsp;
+<b><a href="PORTING.md">Any agent</a></b> &nbsp;·&nbsp;
 <b><a href="free/">Free pack</a></b> &nbsp;·&nbsp;
 <b><a href="#faq">FAQ</a></b>
 </p>
@@ -67,6 +71,42 @@ A **GTM Brain** is a plain-text repository that holds one company's entire go-to
 
 Two commands, once. Available in every project on that machine after that, and updates with `/plugin update go-to-market-brain`.
 
+### Codex, Cursor, Windsurf, Copilot, Gemini
+
+One command. It installs the skill files and writes the pointer file your tool reads, without touching anything else in your config.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/alielshenawy1/Ali-GTM-Brain-Skill/main/install.sh \
+  | bash -s -- --codex
+```
+
+Swap the flag for your tool, or pass several. `--dry-run` lists every path it would write, first.
+
+| Flag | Writes | Read by |
+|---|---|---|
+| `--codex` | `AGENTS.md` block, plus `~/.codex/prompts/gtm-brain.md` | Codex CLI, IDE extension, and cloud |
+| `--agents` | `AGENTS.md` block | Codex, Cursor, Zed, opencode, Jules |
+| `--cursor` | `.cursor/rules/go-to-market-brain.mdc` | Cursor |
+| `--windsurf` | `.windsurf/rules/go-to-market-brain.md` | Windsurf |
+| `--copilot` | `.github/copilot-instructions.md` block | Copilot Chat, in VS Code, Visual Studio, and on github.com |
+| `--gemini` | `GEMINI.md` block | Gemini CLI |
+| `--bundle` | `gtm-brain.bundle.md` | Anything you can paste into |
+| `--all` | Every adapter above | Mixed teams |
+
+Add `--user` to install once for every project on the machine, and `--dir <path>` to put the skill files somewhere other than `.claude/skills`. Re-running is safe: each block is written between markers and replaced in place, never stacked.
+
+### Grok, ChatGPT, a custom GPT, or any chat window
+
+No install, no file access needed. Generate one file and paste it in.
+
+```bash
+python3 skills/go-to-market-brain/scripts/bundle_skill.py --mode system-prompt
+```
+
+About 4,000 tokens: the procedure and every rule, with the load order preserved. Use `--mode compact` for the full build method when the context window allows.
+
+Working with a small custom instructions box instead, in a custom GPT or on grok.com? Paste [`adapters/skill/system-prompt.md`](skills/go-to-market-brain/adapters/skill/system-prompt.md) on its own. It stands alone in about 4,500 characters.
+
 ### Anywhere else, one command
 
 Drops the skill into the current project. Works in locked-down environments, including Claude Code on the web, where `raw.githubusercontent.com` is often blocked by network policy.
@@ -80,14 +120,6 @@ Swap both paths to `~/.claude/skills` to install it for every project on the mac
 <details>
 <summary><b>Other ways to install</b></summary>
 
-**The installer**, where `raw.githubusercontent.com` is reachable. Same result, plus `--user` and `--cursor` handling.
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/alielshenawy1/Ali-GTM-Brain-Skill/main/install.sh | bash
-curl -fsSL https://raw.githubusercontent.com/alielshenawy1/Ali-GTM-Brain-Skill/main/install.sh | bash -s -- --user
-curl -fsSL https://raw.githubusercontent.com/alielshenawy1/Ali-GTM-Brain-Skill/main/install.sh | bash -s -- --cursor
-```
-
 **With git**, which works anywhere GitHub itself is reachable:
 
 ```bash
@@ -95,27 +127,35 @@ git clone --depth 1 https://github.com/alielshenawy1/Ali-GTM-Brain-Skill /tmp/gt
   && mkdir -p .claude/skills && cp -R /tmp/gtmb/skills/* .claude/skills/ && rm -rf /tmp/gtmb
 ```
 
-**Cursor.** Run the installer with `--cursor`. It writes `.cursor/rules/go-to-market-brain.mdc` pointing at the installed `SKILL.md`.
+**From a clone, with no network**, which also gets you the adapters:
 
-**Any other agent.** Add one line to whatever instruction file it reads: *"For go-to-market work, read `.claude/skills/go-to-market-brain/SKILL.md` first."* The skill is plain Markdown. Nothing about it is Claude-specific except where it happens to be filed.
+```bash
+GTM_BRAIN_SRC=/tmp/gtmb bash /tmp/gtmb/install.sh --all
+```
+
+**By hand, in any tool.** Add one line to whatever instruction file it reads: *"For go-to-market work, read `.claude/skills/go-to-market-brain/SKILL.md` first."* That is the entire integration. Templates for the common tools are in [`skills/go-to-market-brain/adapters/skill/`](skills/go-to-market-brain/adapters/skill/).
+
+**By asking your agent.** [`PORTING.md`](PORTING.md) has a paste block written for exactly this. Hand it over and it works out how your tool loads instructions, installs, wires it up, and runs the conformance check.
 
 </details>
 
-Start a new session afterwards. Skills are discovered at startup.
+Start a new session afterwards. Every tool reads its skill and instruction files at startup.
 
 ## Use it
 
 ```
-/go-to-market-brain
+/go-to-market-brain      in Claude Code
+/gtm-brain               in Codex
 ```
 
-Or just describe the job. It triggers on the real phrasings:
+Or just describe the job, in any tool. It triggers on the real phrasings:
 
 ```
 Build a Go-to-Market Brain from ./dashboards
 Log this in the signal log: [paste a call note]. Does it change our positioning?
 Take this quarter's snapshot from these numbers
 Audit this brain
+Wire our brain into Cursor and Copilot
 ```
 
 ## What it does
@@ -167,6 +207,23 @@ Everything serves one of three layers, plus the state layer underneath that make
 
 The control layer is small enough that loading it costs nothing, so it gets loaded every time. Depth lives in files pulled in on demand. That split is the whole trick.
 
+## It runs wherever you do
+
+Your designer is in Cursor, your engineer is in Codex, your founder is in a Grok tab, and the agency uses whatever the agency uses. A guardrail that only loads in one of those is not a guardrail, because the other three keep shipping copy that nothing checked.
+
+So none of this is Claude-specific. It is Markdown files and two Python scripts with no network calls. What changes between tools is only where the file goes and what makes the model read it, and there is a recipe for each.
+
+| Your tool | How it loads | Cost per session |
+|---|---|---|
+| Claude Code | Plugin or skill directory | Near zero until it triggers |
+| Codex, Cursor, Windsurf, Copilot, Gemini, Cline, Continue, Zed, Aider | A pointer file the tool already reads | 200 to 400 tokens |
+| Grok, ChatGPT, a custom GPT, any chat | One pasted bundle | 4,000 to 27,000 tokens |
+| Your own framework: LangGraph, CrewAI, the Agents SDK, Mastra, n8n | Bundle in the system prompt, or a `read_gtm_file` tool over the router | A few hundred tokens |
+
+**[`PORTING.md`](PORTING.md)** carries the recipe for each, a paste block that gets your agent to do the install itself, and a five-prompt conformance check so you know the guardrails actually loaded rather than assuming it from a file that exists.
+
+The same holds one level up. A brain you build ships routers for Claude Code and for every tool that reads `AGENTS.md`, and Phase 7 writes a pointer file for whatever else your team runs, plus a dated portable copy of the control layer for anyone working in a chat window. Method: [`reference/portability.md`](skills/go-to-market-brain/reference/portability.md).
+
 ## Free pack
 
 Six standalone tools in [`free/`](free/). No install, no repo, no commitment. Open one, copy it, use it in the next ten minutes.
@@ -191,14 +248,22 @@ skills/go-to-market-brain/
     ledgers.md               deriving glossary, status, claim, writing, QA layers
     compounding.md           signal intake, triage, routing, snapshots, cadence
     operating.md             producing work against a built brain
+    portability.md           making a built brain load in every tool the team runs
     worked-example.md        a real instance end to end, anonymized
   assets/                    skeletons to copy and rewrite per project
+  adapters/
+    skill/                   pointer templates that aim a tool at this skill
+    brain/                   pointer templates that aim a tool at a built brain
   scripts/
     extract_sources.py       XLSX, DOCX, PPTX, PDF, CSV to Markdown, plus a manifest
     audit_brain.py           lints a built brain
+    bundle_skill.py          flattens the skill into one file for models without file access
 
 skills/gtm-slop-filter/      the free slop filter, as an installable skill
 free/                        the six standalone tools above
+install.sh                   installer, and the adapter writer for every tool
+PORTING.md                   how to run all of it in any agent
+AGENTS.md  llms.txt          entry point and index, for agents landing here cold
 docs/                        the landing page and brand assets
 ```
 
@@ -210,9 +275,14 @@ python3 skills/go-to-market-brain/scripts/extract_sources.py ./dashboards ./sour
 
 # lint a built brain
 python3 skills/go-to-market-brain/scripts/audit_brain.py ./acme-gtm
+
+# flatten the skill into one file, for a model that cannot read files
+python3 skills/go-to-market-brain/scripts/bundle_skill.py --mode compact --out gtm-brain.md
 ```
 
-`extract_sources.py` wants `openpyxl python-docx python-pptx pypdf`, installed only for the formats you actually have. `audit_brain.py` has no dependencies.
+`extract_sources.py` wants `openpyxl python-docx python-pptx pypdf`, installed only for the formats you actually have. `audit_brain.py` and `bundle_skill.py` have no dependencies.
+
+`bundle_skill.py --list` prints what each mode includes and roughly what it costs in tokens, so you can pick against your context window before generating anything.
 
 Run the audit on a schedule. It catches the two failures that quietly break a brain: a ledger nobody has reviewed in months, and copy that drifted ahead of the rules meant to govern it.
 
@@ -227,7 +297,27 @@ A prompt library is the execution layer only. It has no control layer, so nothin
 <details>
 <summary><b>Do I need Claude Code?</b></summary>
 
-No. The skill is plain Markdown. Claude Code and Cursor get first-class install paths because they have skill and rule systems. Any other agent works if you point its instruction file at `SKILL.md`.
+No. The skill is plain Markdown with no runtime dependencies. Claude Code gets a plugin because it has a plugin system, and Codex, Cursor, Windsurf, Copilot, and Gemini get a one-command install because each reads a known instruction file. Everything else needs one line in whatever file your tool already reads. See [`PORTING.md`](PORTING.md).
+</details>
+
+<details>
+<summary><b>Does it work with Codex?</b></summary>
+
+Yes, first class. `install.sh --codex` writes a marked block into `AGENTS.md`, which Codex merges from `~/.codex/AGENTS.md`, the repository root, and the working directory, so the CLI, the IDE extension, and the cloud runner all pick it up. It also writes `~/.codex/prompts/gtm-brain.md`, which gives you `/gtm-brain` as a command on recent CLI versions. Commit the block and the skill directory and Codex cloud gets both from the checkout.
+</details>
+
+<details>
+<summary><b>What about Grok, or a model with no file access?</b></summary>
+
+Run `bundle_skill.py --mode system-prompt` and paste the result into Custom Instructions, the system message, or the top of the chat. That is the whole integration.
+
+Worth separating two things here. Porting is a tool question, not a model question: Grok running inside Cursor loads the rules exactly the way Claude would, because Cursor is what reads the file. The only case where the model changes the answer is a model with no file access at all, which is what the bundle is for.
+</details>
+
+<details>
+<summary><b>How do I know the rules actually loaded?</b></summary>
+
+Ask your agent for a stat about how much time you save customers. If it invents a number, nothing loaded. [`PORTING.md`](PORTING.md) has the five-prompt version of that check, with what a pass and a fail look like, and what each failure tells you about the wiring.
 </details>
 
 <details>
@@ -254,7 +344,11 @@ Templates are starting points, never final output. A brain that reads like a fil
 
 ## Contributing
 
-Issues and pull requests are welcome. The most useful contribution is a real build: run it on your own go-to-market and open an issue about the phase that fought you.
+Issues and pull requests are welcome. Two contributions are worth more than the rest.
+
+**A real build.** Run it on your own go-to-market and open an issue about the phase that fought you.
+
+**A tool recipe.** Ran this in something not covered? Add the pointer template to [`skills/go-to-market-brain/adapters/skill/`](skills/go-to-market-brain/adapters/skill/) and the recipe to [`PORTING.md`](PORTING.md) in the same change, with the version you tested and which of the five conformance checks passed. A recipe that only passes three is still worth having, as long as the gap is written down.
 
 ## License
 

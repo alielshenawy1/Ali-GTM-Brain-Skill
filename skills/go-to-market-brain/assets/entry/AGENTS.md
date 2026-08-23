@@ -1,6 +1,8 @@
 # {{PROJECT}} GTM, agent entry point
 
-Cross-tool entry file (Cursor, Codex, and others read `AGENTS.md`). Kept identical in intent to `CLAUDE.md`. If the two differ, `CLAUDE.md` wins.
+Cross-tool entry file. Codex, Cursor, Zed, opencode, and most newer agents read `AGENTS.md`, so this is the widest door into this brain. Kept identical in intent to `CLAUDE.md`. If the two differ, `CLAUDE.md` wins.
+
+Working in a tool that reads neither, or in a chat window with no file access? See `adapters/`.
 
 ## Start here
 1. `context/{{PROJECT}}_GTM_Master_Context.md`, the full go-to-market. Source of truth.

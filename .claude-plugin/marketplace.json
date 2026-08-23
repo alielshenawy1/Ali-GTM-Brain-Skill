@@ -5,19 +5,37 @@
     "url": "https://github.com/alielshenawy1"
   },
   "metadata": {
-    "description": "GTM Brain. The context layer for your go-to-market.",
-    "version": "1.1.0"
+    "description": "GTM Brain. The context layer for your go-to-market, in any agent.",
+    "version": "1.2.0"
   },
   "plugins": [
     {
       "name": "go-to-market-brain",
       "source": "./",
-      "description": "GTM Brain. Turn any go-to-market into a governed context repository: distilled strategy, claim guardrails an agent cannot talk past, per-channel templates, and a compounding signal loop that keeps all of it current. Ships with the GTM Slop Filter.",
-      "version": "1.1.0",
-      "author": { "name": "alielshenawy1" },
+      "description": "GTM Brain. Turn any go-to-market into a governed context repository: distilled strategy, claim guardrails an agent cannot talk past, per-channel templates, and a compounding signal loop that keeps all of it current. Runs in Claude Code, Codex, Cursor, Copilot, Grok, or any agent that reads Markdown. Ships with the GTM Slop Filter.",
+      "version": "1.2.0",
+      "author": {
+        "name": "alielshenawy1"
+      },
       "homepage": "https://github.com/alielshenawy1/Ali-GTM-Brain-Skill",
       "license": "MIT",
-      "keywords": ["gtm", "go-to-market", "positioning", "messaging", "marketing", "copywriting", "context-engineering", "brand-guardrails", "sales-enablement", "competitive-intelligence"]
+      "keywords": [
+        "gtm",
+        "go-to-market",
+        "positioning",
+        "messaging",
+        "marketing",
+        "copywriting",
+        "context-engineering",
+        "brand-guardrails",
+        "sales-enablement",
+        "competitive-intelligence",
+        "codex",
+        "agents-md",
+        "cursor",
+        "interoperability",
+        "portable"
+      ]
     }
   ]
 }

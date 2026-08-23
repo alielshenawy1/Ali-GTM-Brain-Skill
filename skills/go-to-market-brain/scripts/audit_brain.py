@@ -3,7 +3,8 @@
 Audit a Go-to-Market Brain.
 
 Checks structure, links, size budgets, the brain's own writing rules,
-unfilled placeholders, ledger staleness, and open downstream debt.
+unfilled placeholders, ledger staleness, open downstream debt, and whether
+the brain still loads in the tools the team runs.
 
     python3 audit_brain.py <brain_dir> [--max-age-days 90] [--quiet]
 
@@ -63,7 +64,7 @@ def add(level, msg):
 
 def md_files(root: Path):
     for path in sorted(root.rglob("*")):
-        if path.is_file() and path.suffix in (".md", ".txt"):
+        if path.is_file() and path.suffix in (".md", ".txt", ".mdc"):
             if not any(part in SKIP_DIRS for part in path.relative_to(root).parts):
                 yield path
 
@@ -106,7 +107,7 @@ def check_index(root: Path):
     text = index.read_text(encoding="utf-8", errors="replace")
     for path in md_files(root):
         rel = path.relative_to(root)
-        if rel.parts[0] in {"ops", "prompts", "examples", "templates"}:
+        if rel.parts[0] in {"ops", "prompts", "examples", "templates", "adapters"}:
             continue  # indexed as groups, not always file by file
         if rel.name in {"README.md", "CLAUDE.md", "AGENTS.md", "llms.txt"}:
             continue
@@ -210,6 +211,36 @@ def check_staleness(root: Path, max_age: int):
             add("warn", f"{rel} last reviewed {age} days ago, threshold {max_age}")
 
 
+ADAPTER_DATE_RE = re.compile(r"(\d{4}-\d{2}-\d{2})")
+
+
+def check_adapters(root: Path, max_age: int):
+    """A guardrail that loads in one tool and not the others is not a guardrail."""
+    adapters = root / "adapters"
+    files = sorted(adapters.glob("*")) if adapters.is_dir() else []
+    files = [p for p in files if p.is_file()]
+    if not files:
+        add("info", "no adapters/, so the brain loads in Claude Code and in tools that read "
+                    "AGENTS.md, and nowhere else. Fine if that is the whole team.")
+        return
+
+    add("info", f"{len(files)} adapter(s): {', '.join(p.name for p in files)}")
+
+    # The portable copy carries content rather than a pointer, so it decays.
+    portable = adapters / "portable-control-layer.md"
+    if portable.exists():
+        head = "\n".join(portable.read_text(encoding="utf-8", errors="replace").splitlines()[:20])
+        match = ADAPTER_DATE_RE.search(head)
+        if not match:
+            add("warn", "adapters/portable-control-layer.md carries no date in its first 20 lines, "
+                        "so nobody can tell whether it matches the ledgers")
+        else:
+            age = (dt.date.today() - dt.date.fromisoformat(match.group(1))).days
+            if age > max_age:
+                add("error", f"adapters/portable-control-layer.md was generated {age} days ago, "
+                             f"threshold {max_age}. It carries claims, so a stale copy is a live risk.")
+
+
 def check_state(root: Path):
     log = root / "ops" / "signal-log.md"
     if log.exists():
@@ -263,6 +294,7 @@ def main() -> int:
     check_prose(root)
     check_placeholders(root)
     check_staleness(root, args.max_age_days)
+    check_adapters(root, args.max_age_days)
     check_state(root)
 
     print(f"Go-to-Market Brain audit: {root}\n")

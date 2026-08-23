@@ -1,0 +1,38 @@
+# GTM Brain
+
+> Two skills that turn one company's go-to-market into a governed context repository: distilled
+> strategy, claim guardrails an agent cannot talk past, per-channel templates, and a compounding
+> signal loop. Plain Markdown, MIT licensed, no runtime dependencies, and it runs in any agent.
+> Start with SKILL.md. This file indexes the repository so you can decide what to open.
+
+## Start here
+- [The procedure](skills/go-to-market-brain/SKILL.md): route to BUILD, UPDATE, or OPERATE, then the nine build phases and the invariants.
+- [Agent entry point](AGENTS.md): what to do first, in any tool.
+- [Run it in any agent](PORTING.md): per-tool recipes, the four ways to load it, and the five-prompt check that proves the wiring works.
+- [Human README](README.md): the problem, the fix, and install.
+
+## The method, loaded on demand
+- [Blueprint](skills/go-to-market-brain/reference/blueprint.md): the file map, purposes, load policy, size budgets.
+- [Extraction](skills/go-to-market-brain/reference/extraction.md): reading sources, the mapping table, the gap interview.
+- [Ledgers](skills/go-to-market-brain/reference/ledgers.md): deriving the glossary, status, claim, writing, and QA layers.
+- [Compounding](skills/go-to-market-brain/reference/compounding.md): signal intake, triage, routing, snapshots, cadence.
+- [Operating](skills/go-to-market-brain/reference/operating.md): producing and shipping against a built brain.
+- [Portability](skills/go-to-market-brain/reference/portability.md): making a built brain load in every tool the team runs.
+- [Worked example](skills/go-to-market-brain/reference/worked-example.md): one real instance end to end, anonymized.
+
+## Skeletons and adapters
+- [Assets](skills/go-to-market-brain/assets/): entry files, context, rules, ops, templates, prompts to copy and rewrite per project.
+- [Adapters](skills/go-to-market-brain/adapters/): pointer templates per tool, one set for this skill and one for a built brain.
+
+## Scripts, no third-party dependencies except where noted
+- [extract_sources.py](skills/go-to-market-brain/scripts/extract_sources.py): XLSX, DOCX, PPTX, PDF, CSV to Markdown. Wants openpyxl, python-docx, python-pptx, pypdf, per format.
+- [audit_brain.py](skills/go-to-market-brain/scripts/audit_brain.py): lints a built brain for structure, links, budgets, banned words, staleness.
+- [bundle_skill.py](skills/go-to-market-brain/scripts/bundle_skill.py): flattens the skill into one document for models that cannot read files.
+- [install.sh](install.sh): installs the skills and writes the pointer file for your tool.
+
+## The second skill
+- [GTM Slop Filter](skills/gtm-slop-filter/SKILL.md): the writing rules on their own. Banned words, banned structures, claim discipline, writing for the ear.
+
+## Free pack, no install
+- [Index](free/README.md)
+- [AI Slop Filter](free/01-ai-slop-filter.md), [GTM Prompt Pack](free/02-gtm-prompt-pack.md), [Claim Hygiene Card](free/03-claim-hygiene-card.md), [Positioning Test](free/04-positioning-test.md), [Signal Log Lite](free/05-signal-log-lite.md), [Battlecard](free/06-battlecard.md)
